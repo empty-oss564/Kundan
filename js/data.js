@@ -1,0 +1,145 @@
+/**
+ * KrishiProcureR - Smart Procurement Scheduling for Farmers
+ * Team: Code Cultivators | Problem Statement ID: SIH26032
+ * Mock Data Layer
+ */
+
+const APP_CONFIG = {
+  projectName: "KrishiProcureR",
+  fullTitle: "Smart Procurement Scheduling for Farmers",
+  teamName: "Code Cultivators",
+  problemId: "SIH26032",
+  fixedBufferFactorPercent: 25, // 25% LOCKED BUFFER FACTOR
+  currencySymbol: "₹",
+};
+
+const MOCK_CROPS = [
+  { id: "wheat", name: "Wheat (गेहूं)", msp: 2425, moistureLimit: 12.0, category: "Rabi" },
+  { id: "paddy", name: "Paddy / Dhan (धान)", msp: 2320, moistureLimit: 14.0, category: "Kharif" },
+  { id: "mustard", name: "Mustard / Sarson (सरसों)", msp: 5950, moistureLimit: 8.0, category: "Rabi" },
+  { id: "gram", name: "Gram / Chana (चना)", msp: 5650, moistureLimit: 9.0, category: "Rabi" },
+  { id: "maize", name: "Maize / Makka (मक्का)", msp: 2225, moistureLimit: 12.0, category: "Kharif" },
+  { id: "soybean", name: "Soybean (सोयाबीन)", msp: 4892, moistureLimit: 10.0, category: "Kharif" },
+];
+
+const MOCK_CENTRES = [
+  {
+    id: "centre-1",
+    name: "Green Valley Procurement Centre",
+    subName: "Regional APMC Hub #04",
+    distanceKm: 30,
+    routeInfo: "Via State Highway 12 (Smooth 2-lane road)",
+    currentQueue: 12,
+    registeredFarmers: 48,
+    availableSlots: 18,
+    capacityPercentage: 70,
+    estimatedWaitMin: 35,
+    status: "Available",
+    isRecommended: true,
+    recommendationReason: "Optimal balance of moderate queue, 18 available slots, and fast multi-lane scales.",
+    manager: "Rajender Verma",
+    phone: "+91 98765 43210",
+    processingRateQph: 20,
+    mapX: 68,
+    mapY: 35,
+  },
+  {
+    id: "centre-2",
+    name: "District Agro Procurement Centre",
+    subName: "District Main Yard",
+    distanceKm: 45,
+    routeInfo: "Via NH-48 Express Corridor",
+    currentQueue: 6,
+    registeredFarmers: 24,
+    availableSlots: 26,
+    capacityPercentage: 42,
+    estimatedWaitMin: 18,
+    status: "Fast Processing",
+    isRecommended: false,
+    recommendationReason: "Very low queue (6 farmers) and high available slots, suitable for bulk carriers.",
+    manager: "Sunita Sharma",
+    phone: "+91 98765 43211",
+    processingRateQph: 25,
+    mapX: 82,
+    mapY: 65,
+  },
+  {
+    id: "centre-3",
+    name: "Farmer Service Procurement Centre",
+    subName: "Block Level Primary Mandi",
+    distanceKm: 15,
+    routeInfo: "Via Village Rural Link Road (Single lane)",
+    currentQueue: 28,
+    registeredFarmers: 58,
+    availableSlots: 4,
+    capacityPercentage: 88,
+    estimatedWaitMin: 75,
+    status: "High Congestion",
+    isRecommended: false,
+    recommendationReason: "Closest distance but heavily congested with 75m average wait time.",
+    manager: "Alok Nath",
+    phone: "+91 98765 43212",
+    processingRateQph: 10,
+    mapX: 28,
+    mapY: 72,
+  },
+  {
+    id: "centre-4",
+    name: "Kisan Seva Kendra APMC Sub-Yard",
+    subName: "Rural Grain Terminal",
+    distanceKm: 38,
+    routeInfo: "Via West Canal Bypass",
+    currentQueue: 8,
+    registeredFarmers: 20,
+    availableSlots: 15,
+    capacityPercentage: 35,
+    estimatedWaitMin: 22,
+    status: "Available",
+    isRecommended: false,
+    recommendationReason: "Good available capacity and quick turnaround time.",
+    manager: "Manpreet Singh",
+    phone: "+91 98765 43213",
+    processingRateQph: 15,
+    mapX: 45,
+    mapY: 20,
+  },
+];
+
+const MOCK_TIME_SLOTS = [
+  { time: "10:00 AM", status: "Available", badgeClass: "slot-available", isDefault: true },
+  { time: "11:00 AM", status: "Available", badgeClass: "slot-available" },
+  { time: "12:00 PM", status: "Limited", badgeClass: "slot-limited" },
+  { time: "01:00 PM", status: "Full", badgeClass: "slot-full", disabled: true },
+  { time: "02:00 PM", status: "Available", badgeClass: "slot-available" },
+  { time: "03:00 PM", status: "Available", badgeClass: "slot-available" },
+  { time: "04:00 PM", status: "Limited", badgeClass: "slot-limited" },
+];
+
+const MOCK_QUEUE_RECORDS = [
+  { token: "KPR-1038", farmer: "Harpreet Singh", quantity: "30 Qtl", status: "Completed", eta: "08:45 AM" },
+  { token: "KPR-1039", farmer: "Balwinder Kumar", quantity: "25 Qtl", status: "Completed", eta: "09:15 AM" },
+  { token: "KPR-1040", farmer: "Sunita Devi", quantity: "18 Qtl", status: "Processing", eta: "09:40 AM" },
+  { token: "KPR-1041", farmer: "Gopal Prasad", quantity: "35 Qtl", status: "At Centre", eta: "09:55 AM" },
+  { token: "KPR-1042", farmer: "Ramesh Kumar (You)", quantity: "25 Qtl", status: "Approaching", eta: "10:00 AM", isUser: true },
+  { token: "KPR-1043", farmer: "Mohan Lal", quantity: "40 Qtl", status: "Waiting", eta: "10:30 AM" },
+  { token: "KPR-1044", farmer: "Jaswinder Kaur", quantity: "20 Qtl", status: "Waiting", eta: "11:00 AM" },
+  { token: "KPR-1045", farmer: "Anand Verma", quantity: "28 Qtl", status: "Registered", eta: "11:30 AM" },
+  { token: "KPR-1046", farmer: "Devendra Patel", quantity: "32 Qtl", status: "Registered", eta: "12:00 PM" },
+];
+
+const DEMO_FARMER_DEFAULTS = {
+  farmerId: "FID-2026-8941",
+  farmerName: "Ramesh Kumar",
+  mobile: "+91 98765 12345",
+  village: "Village Rampur",
+  district: "North District",
+  crop: "Wheat (गेहूं)",
+  cropId: "wheat",
+  quantity: 25,
+  location: "Village Rampur (North District)",
+  preferredDate: "2026-09-02",
+  preferredTime: "10:00 AM",
+  selectedCentreId: "centre-1",
+  expectedTravelHours: 5,
+  expectedTravelMinutes: 0,
+};

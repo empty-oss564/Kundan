@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KrishiProcureR - Smart Procurement Scheduling for Farmers | Team Code Cultivators (SIH26032)</title>
+  <meta name="description" content="KrishiProcureR: Smart procurement scheduling and queue management system for Indian farmers. Problem Statement ID: SIH26032 | Team: Code Cultivators." />
+
+  <!-- Google Fonts for Modern Clean AgriTech Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- ========================================== -->
+  <!-- TOP HEADER & NAVIGATION                    -->
+  <!-- ========================================== -->
+  <header class="app-header">
+    <div class="header-inner container">
+      <div class="brand-block">
+        <a href="#home" class="brand-logo" data-nav-view="home">
+          <span class="brand-icon">🌾</span>
+          <div class="brand-text">
+            <span class="brand-name">KrishiProcureR</span>
+            <span class="brand-tagline">Smart Procurement Scheduling • Team Code Cultivators (SIH26032)</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Main Navigation Links (All 9 Required Sections) -->
+      <nav class="main-nav" id="main-nav">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#home" class="nav-item active" data-nav-view="home">Home</a></li>
+          <li><a href="#registration" class="nav-item" data-nav-view="registration">Farmer Registration</a></li>
+          <li><a href="#recommendation" class="nav-item" data-nav-view="recommendation">Centre Recommendation</a></li>
+          <li><a href="#scheduling" class="nav-item" data-nav-view="scheduling">Scheduling / Token</a></li>
+          <li><a href="#live-queue" class="nav-item" data-nav-view="live-queue">Live Queue</a></li>
+          <li><a href="#tracking" class="nav-item" data-nav-view="tracking">Tracking</a></li>
+          <li><a href="#rescheduling" class="nav-item nav-highlight" data-nav-view="rescheduling">⚡ Rescheduling</a></li>
+          <li>
+            <a href="#notifications" class="nav-item" data-nav-view="notifications">
+              Notifications <span class="notif-badge" id="nav-notif-count">1</span>
+            </a>
+          </li>
+          <li><a href="#judge-demo" class="nav-item btn-judge-pill" data-nav-view="judge-demo">⭐ Judge Demo</a></li>
+        </ul>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- TOAST ALERTS CONTAINER -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ========================================== -->
+  <!-- MAIN APPLICATION VIEWS CONTAINER           -->
+  <!-- ========================================== -->
+  <main class="app-main">
+
+    <!-- ========================================== -->
+    <!-- VIEW 1: HOME / DASHBOARD                   -->
+    <!-- ========================================== -->
+    <section id="view-home" class="view-section active-view">
+      <div class="hero-banner">
+        <div class="container hero-content">
+          <div class="hero-meta-badges">
+            <span class="meta-badge-sih">SMART INDIA HACKATHON 2026</span>
+            <span class="meta-badge-team">Team: Code Cultivators</span>
+            <span class="meta-badge-id">Problem ID: SIH26032</span>
+          </div>
+
+          <h1 class="hero-title">Smart Procurement Scheduling for Farmers</h1>
+          <p class="hero-subtitle">
+            Reducing waiting time through intelligent procurement-centre selection, queue visibility and threshold-based dynamic rescheduling.
+          </p>
+
+          <!-- Core Problem Card -->
+          <div class="problem-card">
+            <div class="problem-icon">⚠️</div>
+            <div class="problem-text">
+              <strong>Core Problem:</strong> Farmers often face long waiting times at procurement centres because they do not have clear information about procurement schedules, current queue/load, processing status, and expected waiting times.
+            </div>
+          </div>
+
+          <!-- Complete Workflow Visual Roadmap -->
+          <div class="solution-flow-card">
+            <h3 class="flow-title">💡 Complete System Workflow</h3>
+            <div class="flow-steps-grid">
+              <div class="flow-node">
+                <span class="node-icon">📝</span>
+                <span class="node-text">Registration</span>
+              </div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node">
+                <span class="node-icon">🏢</span>
+                <span class="node-text">Centre Selection</span>
+              </div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node">
+                <span class="node-icon">🎟️</span>
+                <span class="node-text">Token & Slot</span>
+              </div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node">
+                <span class="node-icon">🚜</span>
+                <span class="node-text">Travel</span>
+              </div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node">
+                <span class="node-icon">📊</span>
+                <span class="node-text">Queue Monitoring</span>
+              </div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node">
+                <span class="node-icon">⏱️</span>
+                <span class="node-text">Delay Detection</span>
+              </div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node highlight-node">
+                <span class="node-icon">⚖️</span>
+                <span class="node-text">Threshold Check</span>
+              </div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node">
+                <span class="node-icon">🔄</span>
+                <span class="node-text">ETA Update & Rescheduling</span>
+              </div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node">
+                <span class="node-icon">🔔</span>
+                <span class="node-text">Notification</span>
+              </div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node">
+                <span class="node-icon">✅</span>
+                <span class="node-text">Procurement</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Main CTA Buttons -->
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" id="btn-home-register">
+              📝 Register Farmer →
+            </button>
+            <button class="btn btn-outline btn-lg" id="btn-home-centres">
+              🏢 View Centres →
+            </button>
+            <button class="btn btn-gold btn-lg" id="btn-home-judge">
+              ⭐ Run Judge Demo 🚀
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dashboard Statistics (Realistic Demo Metrics) -->
+      <div class="container section-gap">
+        <div class="section-head text-center">
+          <span class="section-tag">REAL-TIME APMC TELEMETRY</span>
+          <h2 class="section-title">PROCUREMENT DASHBOARD STATISTICS</h2>
+          <p class="section-sub">Live system overview across district procurement centres</p>
+        </div>
+
+        <div class="quick-stats-strip">
+          <div class="stat-card">
+            <span class="stat-label">Registered Farmers</span>
+            <span class="stat-value text-primary">48 Farmers</span>
+            <span class="stat-sub">Active for today</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Scheduled Farmers</span>
+            <span class="stat-value">36 Farmers</span>
+            <span class="stat-sub">Allocated time slots</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Available Slots</span>
+            <span class="stat-value text-success">18 Slots</span>
+            <span class="stat-sub">Across 4 centres</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Current Queue</span>
+            <span class="stat-value text-amber">12 Farmers</span>
+            <span class="stat-sub">At Green Valley Mandi</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Avg. Waiting Time</span>
+            <span class="stat-value">35 mins</span>
+            <span class="stat-sub">Down from 6 hours</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Rescheduled Farmers</span>
+            <span class="stat-value text-gold">2 Farmers</span>
+            <span class="stat-sub">Threshold triggered</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Completed Procurements</span>
+            <span class="stat-value text-success">136 Today</span>
+            <span class="stat-sub">Weighed & Verified</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Core Benefits Section -->
+      <div class="container section-gap">
+        <div class="section-head text-center">
+          <span class="section-tag">SYSTEM VALUE PROPOSITION</span>
+          <h2 class="section-title">CORE BENEFITS FOR FARMERS & MANDI OFFICIALS</h2>
+          <p class="section-sub">Transforming agricultural procurement through predictability and transparency</p>
+        </div>
+
+        <div class="cards-grid-3">
+          <div class="feature-card">
+            <div class="f-icon">🏢</div>
+            <h3>Suitable Centre Selection</h3>
+            <p>Empowers farmers to choose mandis based on live queues, yard load, and available slots rather than uncoordinated distance alone.</p>
+          </div>
+          <div class="feature-card">
+            <div class="f-icon">📊</div>
+            <h3>Queue & Capacity Visibility</h3>
+            <p>Real-time queue tracking from home eliminates the need to stand in physical lines for 6–10 hours under harsh weather conditions.</p>
+          </div>
+          <div class="feature-card">
+            <div class="f-icon">🎟️</div>
+            <h3>Token / Slot Scheduling</h3>
+            <p>Distributes vehicle arrivals evenly across the day, eliminating traffic bottlenecks and dangerous highway tractor jams.</p>
+          </div>
+          <div class="feature-card">
+            <div class="f-icon">⏱️</div>
+            <h3>Farmer-Defined Expected Travel Time</h3>
+            <p>Farmers manually enter their realistic travel estimate based on local road quality, vehicle type, and traffic rather than forced speeds.</p>
+          </div>
+          <div class="feature-card">
+            <div class="f-icon">⚖️</div>
+            <h3>Threshold-Based Rescheduling</h3>
+            <p>Fixed 25% buffer factor ensures small delays (30m–1h) are absorbed safely without confusing reschedules or panic SMS alerts.</p>
+          </div>
+          <div class="feature-card">
+            <div class="f-icon">🔔</div>
+            <h3>Real-Time Status Updates</h3>
+            <p>Actionable in-app alerts and notifications keep farmers informed only when significant delays impact their scheduled arrival.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Technical Architecture & Feasibility Section -->
+      <div class="container section-gap">
+        <div class="arch-section-card card-shadow">
+          <div class="section-head text-center">
+            <span class="section-tag section-tag-gold">TECHNICAL ARCHITECTURE & FEASIBILITY</span>
+            <h2 class="section-title">HOW KRISHIPROCURER IS ARCHITECTED</h2>
+            <p class="section-sub">Representing enterprise-grade architecture for nationwide deployment</p>
+          </div>
+
+          <!-- Architecture Visual -->
+          <div class="arch-flow-box">
+            <div class="arch-col">
+              <span class="arch-layer-title">FRONTEND CLIENT</span>
+              <div class="arch-box">Farmer Web App / Mobile Interface (HTML5, CSS3, JS)</div>
+            </div>
+            <div class="arch-arrow">➔<small>REST API</small>➔</div>
+            <div class="arch-col">
+              <span class="arch-layer-title">BACKEND SERVICES</span>
+              <div class="arch-box">Java Spring Boot Microservices (Scheduling Engine, Threshold Evaluator)</div>
+            </div>
+            <div class="arch-arrow">➔<small>JPA / SQL</small>➔</div>
+            <div class="arch-col">
+              <span class="arch-layer-title">PERSISTENCE & REAL-TIME</span>
+              <div class="arch-box">MySQL Relational DB + Spring WebSocket (Live Queue Broadcast)</div>
+            </div>
+          </div>
+
+          <!-- Feasibility Pillars -->
+          <div class="feasibility-grid">
+            <div class="feasibility-card">
+              <h4>🛠️ Technically Feasible</h4>
+              <ul>
+                <li>Uses proven web technologies (HTML, CSS, JS, REST APIs).</li>
+                <li>Spring Boot backend & MySQL manage structured farmer, centre, quota, and queue data.</li>
+                <li>WebSocket enables low-latency live queue updates to farmer smartphones.</li>
+              </ul>
+            </div>
+            <div class="feasibility-card">
+              <h4>⚙️ Operationally Feasible</h4>
+              <ul>
+                <li>Distributes tractor arrivals across operational hours, eliminating peak congestion.</li>
+                <li>Absorbs minor delays quietly using the dynamic 25% threshold buffer.</li>
+                <li>Easily integrates with existing APMC weighbridges and electronic gate registers.</li>
+              </ul>
+            </div>
+            <div class="feasibility-card">
+              <h4>🌱 Socially & Economically Beneficial</h4>
+              <ul>
+                <li>Saves farmers 5+ hours of waiting time and thousands in tractor idling fuel costs.</li>
+                <li>Provides 100% digital transparency and eliminates informal queue jumping.</li>
+                <li>Simple, farmer-friendly interface promotes rapid adoption across rural India.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW 2: FARMER REGISTRATION                -->
+    <!-- ========================================== -->
+    <section id="view-registration" class="view-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">PAGE 2 • FARMER ONBOARDING</span>
+          <h2 class="section-title">FARMER REGISTRATION & TRAVEL TIME INPUT</h2>
+          <p class="section-sub">
+            Register your crop harvest and enter your Expected Travel Time. The system calculates your 25% threshold dynamically.
+          </p>
+        </div>
+
+        <div class="reg-layout-grid">
+          <!-- Registration Form -->
+          <div class="reg-form-card card-shadow">
+            <h3 class="card-heading">📝 Registration Form</h3>
+            <form id="farmer-registration-form">
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="reg-farmer-name">Farmer Name *</label>
+                  <input type="text" id="reg-farmer-name" class="form-input" required value="Ramesh Kumar" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="reg-farmer-phone">Mobile Number (for SMS & Alerts) *</label>
+                  <input type="tel" id="reg-farmer-phone" class="form-input" required value="+91 98765 12345" />
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="reg-farmer-village">Village *</label>
+                  <input type="text" id="reg-farmer-village" class="form-input" required value="Village Rampur" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="reg-farmer-district">District *</label>
+                  <input type="text" id="reg-farmer-district" class="form-input" required value="North District" />
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="reg-farmer-crop">Crop Type *</label>
+                  <select id="reg-farmer-crop" class="form-select">
+                    <option value="wheat">Wheat (गेहूं) - MSP ₹2,425/Qtl</option>
+                    <option value="paddy">Paddy / Dhan (धान) - MSP ₹2,320/Qtl</option>
+                    <option value="mustard">Mustard / Sarson (सरसों) - MSP ₹5,950/Qtl</option>
+                    <option value="gram">Gram / Chana (चना) - MSP ₹5,650/Qtl</option>
+                    <option value="maize">Maize / Makka (मक्का) - MSP ₹2,225/Qtl</option>
+                    <option value="soybean">Soybean (सोयाबीन) - MSP ₹4,892/Qtl</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="reg-farmer-qty">Crop Quantity (Quintals) *</label>
+                  <input type="number" id="reg-farmer-qty" class="form-input" required value="25" min="1" max="500" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="reg-farmer-location">Farmer Location / Address</label>
+                <input type="text" id="reg-farmer-location" class="form-input" value="Village Rampur (North District)" />
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="reg-preferred-date">Preferred Procurement Date *</label>
+                  <input type="date" id="reg-preferred-date" class="form-input" value="2026-09-02" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="reg-preferred-time">Preferred Time Window *</label>
+                  <select id="reg-preferred-time" class="form-select">
+                    <option value="10:00 AM">10:00 AM - Morning Slot</option>
+                    <option value="11:00 AM">11:00 AM - Morning Slot</option>
+                    <option value="12:00 PM">12:00 PM - Mid-day Slot</option>
+                    <option value="02:00 PM">02:00 PM - Afternoon Slot</option>
+                    <option value="03:00 PM">03:00 PM - Afternoon Slot</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="reg-procurement-centre">Procurement Centre *</label>
+                <select id="reg-procurement-centre" class="form-select">
+                  <option value="centre-1">Green Valley Procurement Centre (Recommended - 30 km)</option>
+                  <option value="centre-2">District Agro Procurement Centre (45 km)</option>
+                  <option value="centre-3">Farmer Service Procurement Centre (15 km)</option>
+                  <option value="centre-4">Kisan Seva Kendra APMC Sub-Yard (38 km)</option>
+                </select>
+              </div>
+
+              <!-- CRITICAL FEATURE: FARMER-ENTERED EXPECTED TRAVEL TIME -->
+              <div class="travel-time-input-section">
+                <label class="form-label font-bold text-dark">
+                  ⏱️ Expected Travel Time to Procurement Centre *
+                </label>
+                <p class="form-helper-text">
+                  Enter the approximate time you normally expect to take to reach the selected procurement centre.
+                </p>
+
+                <div class="travel-inputs-flex">
+                  <div class="t-input-box">
+                    <label for="reg-travel-hours" class="sub-label">Hours:</label>
+                    <input type="number" id="reg-travel-hours" class="form-input" value="5" min="0" max="24" required />
+                  </div>
+                  <div class="t-input-box">
+                    <label for="reg-travel-minutes" class="sub-label">Minutes:</label>
+                    <input type="number" id="reg-travel-minutes" class="form-input" value="0" min="0" max="59" step="5" required />
+                  </div>
+                </div>
+
+                <!-- Instant Dynamic Threshold Preview Box -->
+                <div class="threshold-live-preview-box">
+                  <div class="prev-item">
+                    <span class="p-label">Expected Travel Time:</span>
+                    <span class="p-val" id="preview-expected-travel">5 Hours</span>
+                  </div>
+                  <div class="prev-item">
+                    <span class="p-label">Buffer Factor:</span>
+                    <span class="p-val text-primary" id="preview-buffer-factor">25% (Locked)</span>
+                  </div>
+                  <div class="prev-item">
+                    <span class="p-label">Threshold Gap:</span>
+                    <span class="p-val text-amber font-bold" id="preview-threshold-gap">1 Hour 15 Minutes</span>
+                  </div>
+                  <div class="prev-formula">
+                    <strong>Formula:</strong> <span id="preview-formula-math">5 Hours × 25% = 1 Hour 15 Minutes (1.25 Hours)</span>
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block btn-lg" id="btn-submit-registration">
+                ✓ Submit Registration & Calculate Threshold →
+              </button>
+            </form>
+          </div>
+
+          <!-- Registration Success / Summary Side Box -->
+          <div class="reg-summary-side">
+            <div class="info-card-box card-shadow">
+              <h4>💡 How Farmer Travel Time Works</h4>
+              <p>
+                <strong>Do NOT force 30 km/h:</strong> Actual travel time varies based on road conditions, traffic, vehicle type (tractor vs mini-truck), and local route familiarity.
+              </p>
+              <p>
+                The farmer enters their own realistic estimate, and the system dynamically applies a <strong>fixed 25% buffer factor</strong>.
+              </p>
+              <div class="rule-box">
+                <strong>Rule:</strong> Delays up to the Threshold Gap are absorbed as <em>Minor Delays</em> without disturbing your assigned slot.
+              </div>
+            </div>
+
+            <div id="registration-success-card" class="success-ticket-card card-shadow hidden">
+              <div class="s-header">
+                <span class="s-icon">✅</span>
+                <div>
+                  <h4>Registration Successful!</h4>
+                  <p>Farmer ID: <strong id="succ-farmer-id">FID-2026-8941</strong></p>
+                </div>
+              </div>
+              <p>Your details and Expected Travel Time have been saved.</p>
+              <div class="succ-btn-group">
+                <button class="btn btn-primary btn-sm" onclick="AppRouter.navigate('recommendation')">
+                  Proceed to Centre Recommendation →
+                </button>
+                <button class="btn btn-gold btn-sm" onclick="AppRouter.navigate('scheduling')">
+                  Generate Token & Slot →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW 3: CENTRE RECOMMENDATION & GPS ROUTE  -->
+    <!-- ========================================== -->
+    <section id="view-recommendation" class="view-section">
+      <div class="container">
+        <div class="section-head">
+          <div class="head-flex">
+            <div>
+              <span class="section-tag">PAGE 3 • MULTI-CRITERIA MANDI SELECTION</span>
+              <h2 class="section-title">PROCUREMENT CENTRE RECOMMENDATION</h2>
+              <p class="section-sub">
+                Compare mandis by Distance, Route, Live Queue, Capacity & Available Slots to choose the fastest turnaround centre.
+              </p>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="AppRouter.navigate('scheduling')">
+              Skip to Scheduling →
+            </button>
+          </div>
+        </div>
+
+        <!-- GPS / Highway Route Demonstration -->
+        <div id="route-demo-container" class="card-shadow" style="margin-bottom: 1.5rem;"></div>
+
+        <!-- Procurement Centre Cards Grid -->
+        <div class="centres-grid" id="centres-list-container">
+          <!-- Injected dynamically via RecommendationModule -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW 4: SCHEDULING / TOKEN GENERATION      -->
+    <!-- ========================================== -->
+    <section id="view-scheduling" class="view-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">PAGE 4 • APMC SLOT ALLOCATION</span>
+          <h2 class="section-title">PROCUREMENT SCHEDULING & TOKEN GENERATION</h2>
+          <p class="section-sub">Select an available hourly procurement slot and generate your verified digital token.</p>
+        </div>
+
+        <div class="scheduling-layout-grid">
+          <!-- Left: Slot Selector Card -->
+          <div class="slot-picker-card card-shadow">
+            <h3 class="card-heading">🕒 Available Time Slots</h3>
+            <p class="slot-guide">Choose an available window to prevent simultaneous yard overcrowding:</p>
+
+            <div class="slots-grid" id="slots-grid-container">
+              <!-- Injected dynamically via SchedulingModule -->
+            </div>
+
+            <div class="slot-telemetry-summary">
+              <div><strong>Centre Capacity:</strong> 70% Utilized</div>
+              <div><strong>Current Queue:</strong> 12 Farmers</div>
+              <div><strong>Available Slots:</strong> 18 Slots</div>
+              <div><strong>Processing Rate:</strong> 20 Quintals/hr</div>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-block btn-lg" id="btn-generate-token-action" onclick="SchedulingModule.generateToken()">
+              🎟️ Generate Token & Confirm Slot →
+            </button>
+          </div>
+
+          <!-- Right: Digital Token Pass Card -->
+          <div id="generated-token-card" class="card-shadow">
+            <!-- Digital token ticket rendered dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW 5: LIVE QUEUE DASHBOARD               -->
+    <!-- ========================================== -->
+    <section id="view-live-queue" class="view-section">
+      <div class="container">
+        <div class="section-head">
+          <div class="head-flex">
+            <div>
+              <span class="section-tag">PAGE 5 • REAL-TIME MANDI TELEMETRY</span>
+              <h2 class="section-title">LIVE QUEUE MONITORING DASHBOARD</h2>
+              <p class="section-sub">Real-time status of vehicles in queue, active weighbridges, and processing progress.</p>
+            </div>
+            <button class="btn btn-primary btn-sm" id="btn-advance-queue">
+              ⚡ Advance Queue Progress (+1 Step)
+            </button>
+          </div>
+        </div>
+
+        <!-- Telemetry Summary Cards -->
+        <div class="queue-telemetry-strip card-shadow">
+          <div class="q-metric-item">
+            <span class="qm-label">Total Registered</span>
+            <span class="qm-val" id="q-total-registered">48</span>
+            <span class="qm-sub">Farmers today</span>
+          </div>
+          <div class="q-metric-item">
+            <span class="qm-label">Current Queue</span>
+            <span class="qm-val text-amber" id="q-current-queue">12</span>
+            <span class="qm-sub">In mandi yard</span>
+          </div>
+          <div class="q-metric-item">
+            <span class="qm-label">Farmers Ahead of You</span>
+            <span class="qm-val text-primary" id="q-farmers-ahead">4 Farmers</span>
+            <span class="qm-sub">Moving smoothly</span>
+          </div>
+          <div class="q-metric-item highlight-q-item">
+            <span class="qm-label">Current Token Active</span>
+            <span class="qm-val text-gold" id="q-current-token">KPR-1040</span>
+            <span class="qm-sub">At Electronic Scale #2</span>
+          </div>
+          <div class="q-metric-item">
+            <span class="qm-label">Processing Rate</span>
+            <span class="qm-val" id="q-processing-rate">20 Qtl/hr</span>
+            <span class="qm-sub">4 active counters</span>
+          </div>
+          <div class="q-metric-item">
+            <span class="qm-label">Available Slots</span>
+            <span class="qm-val text-success" id="q-available-slots">18 Slots</span>
+            <span class="qm-sub">Open capacity</span>
+          </div>
+          <div class="q-metric-item">
+            <span class="qm-label">Avg. Waiting Time</span>
+            <span class="qm-val" id="q-avg-wait">~35 mins</span>
+            <span class="qm-sub">Down from 6 hours</span>
+          </div>
+        </div>
+
+        <!-- Live Queue Records Table -->
+        <div class="queue-table-card card-shadow">
+          <div class="table-header-flex">
+            <h3>📋 Mandi Weighbridge Queue Telemetry</h3>
+            <span class="live-pulse-badge">● Live WebSocket Feed</span>
+          </div>
+
+          <div class="table-responsive">
+            <table class="queue-table">
+              <thead>
+                <tr>
+                  <th>Token Number</th>
+                  <th>Farmer Name</th>
+                  <th>Quantity</th>
+                  <th>Status</th>
+                  <th>Estimated Arrival (ETA)</th>
+                </tr>
+              </thead>
+              <tbody id="live-queue-tbody">
+                <!-- Injected dynamically via QueueModule -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW 6: FARMER TRACKING                    -->
+    <!-- ========================================== -->
+    <section id="view-tracking" class="view-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">PAGE 6 • JOURNEY & DELAY TRACKING</span>
+          <h2 class="section-title">FARMER JOURNEY & DELAY SIMULATOR</h2>
+          <p class="section-sub">
+            Track journey stages and test how the 25% threshold absorbs minor delays vs triggering rescheduling on significant delays.
+          </p>
+        </div>
+
+        <!-- Journey Stage Visualizer -->
+        <div class="journey-card card-shadow">
+          <h3 class="card-heading">🚜 Live Journey Progression</h3>
+          
+          <div class="journey-stepper-track">
+            <div class="journey-track-fill" id="tracking-progress-fill" style="width: 45%;"></div>
+            <div class="stage-node node-completed" id="track-node-1">
+              <div class="s-dot">1</div>
+              <span class="s-name">FARMER HOME</span>
+            </div>
+            <div class="stage-node node-active" id="track-node-2">
+              <div class="s-dot">2</div>
+              <span class="s-name">TRAVELLING</span>
+            </div>
+            <div class="stage-node" id="track-node-3">
+              <div class="s-dot">3</div>
+              <span class="s-name">APPROACHING CENTRE</span>
+            </div>
+            <div class="stage-node" id="track-node-4">
+              <div class="s-dot">4</div>
+              <span class="s-name">PROCUREMENT CENTRE</span>
+            </div>
+          </div>
+
+          <!-- Journey Status Strip -->
+          <div class="tracking-metrics-grid">
+            <div class="t-metric">
+              <span class="tm-label">Distance to Mandi</span>
+              <span class="tm-val">30 km</span>
+            </div>
+            <div class="t-metric">
+              <span class="tm-label">Expected Travel Time</span>
+              <span class="tm-val" id="track-expected-travel">5 Hours</span>
+            </div>
+            <div class="t-metric">
+              <span class="tm-label">Threshold Gap (25%)</span>
+              <span class="tm-val text-amber font-bold" id="track-threshold-gap">1 Hour 15 Minutes</span>
+            </div>
+            <div class="t-metric">
+              <span class="tm-label">Current Actual Delay</span>
+              <span class="tm-val text-danger" id="track-current-delay">0 Minutes</span>
+            </div>
+            <div class="t-metric highlight-tm">
+              <span class="tm-label">Current ETA</span>
+              <span class="tm-val text-primary" id="track-current-eta">10:00 AM</span>
+            </div>
+            <div class="t-metric">
+              <span class="tm-label">Threshold Status</span>
+              <span class="status-pill status-on-time" id="track-status-badge">On Schedule</span>
+            </div>
+          </div>
+
+          <div class="journey-status-banner">
+            <span class="j-icon">📍</span>
+            <span id="track-status-message">On the way via SH-12. Operations progressing normally.</span>
+          </div>
+
+          <!-- Interactive Demo Simulation Controls -->
+          <div class="simulator-controls-box">
+            <h4>🎛️ Delay Simulation Controls (Test Threshold Logic):</h4>
+            <div class="btn-simulator-grid">
+              <button class="btn btn-outline" id="btn-start-journey">
+                ▶ Start Journey
+              </button>
+              <button class="btn btn-outline" id="btn-delay-30">
+                ⏱️ Simulate 30 Min Delay (Minor)
+              </button>
+              <button class="btn btn-outline" id="btn-delay-60">
+                ⏱️ Simulate 1 Hour Delay (Minor)
+              </button>
+              <button class="btn btn-danger" id="btn-delay-90">
+                ⚠️ Simulate 1 Hour 30 Min Delay (Crosses Threshold!)
+              </button>
+              <button class="btn btn-outline" id="btn-reset-journey">
+                🔄 Reset Journey
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW 7: DYNAMIC RESCHEDULING & CALCULATOR  -->
+    <!-- ========================================== -->
+    <section id="view-rescheduling" class="view-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag section-tag-gold">PAGE 7 • CORE INNOVATION ENGINE</span>
+          <h2 class="section-title">DYNAMIC RESCHEDULING & THRESHOLD CALCULATOR</h2>
+          <p class="section-sub">
+            Threshold Gap = Expected Travel Time × 25%. Small delays maintain slot; crossing threshold triggers dynamic rescheduling.
+          </p>
+        </div>
+
+        <!-- Rescheduling Dashboard Status -->
+        <div class="rescheduling-dashboard-card card-shadow">
+          <h3 class="card-heading">⚡ Rescheduling Status Matrix</h3>
+
+          <div id="resched-decision-banner" class="decision-banner banner-ontime"></div>
+
+          <div class="resched-grid">
+            <div class="resched-box">
+              <span class="r-label">Original Slot</span>
+              <span class="r-val" id="resched-orig-slot">10:00 AM</span>
+            </div>
+            <div class="resched-box">
+              <span class="r-label">Expected Travel Time</span>
+              <span class="r-val" id="resched-travel-time">5 Hours</span>
+            </div>
+            <div class="resched-box">
+              <span class="r-label">Calculated Threshold Gap (25%)</span>
+              <span class="r-val text-amber font-bold" id="resched-threshold-gap">1 Hour 15 Minutes</span>
+            </div>
+            <div class="resched-box">
+              <span class="r-label">Current Actual Delay</span>
+              <span class="r-val text-danger" id="resched-current-delay">0 Minutes</span>
+            </div>
+            <div class="resched-box">
+              <span class="r-label">Threshold Status</span>
+              <span class="status-pill status-on-time" id="resched-status-badge">On Schedule</span>
+            </div>
+            <div class="resched-box">
+              <span class="r-label">Original ETA</span>
+              <span class="r-val" id="resched-orig-eta">10:00 AM</span>
+            </div>
+            <div class="resched-box highlight-r-box">
+              <span class="r-label">Recalculated New ETA</span>
+              <span class="r-val text-gold" id="resched-new-eta">10:00 AM</span>
+            </div>
+            <div class="resched-box highlight-r-box">
+              <span class="r-label">Suggested New Slot</span>
+              <span class="r-val text-primary" id="resched-new-slot">10:00 AM</span>
+            </div>
+          </div>
+
+          <div class="resched-action-strip">
+            <span class="resched-action-text" id="resched-action-message">Existing slot maintained • No rescheduling needed.</span>
+            <button class="btn btn-primary" id="btn-confirm-rescheduling">
+              ✓ Confirm Rescheduling
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive Threshold Calculator Widget -->
+        <div class="threshold-calculator-card card-shadow" style="margin-top: 1.75rem;">
+          <h3 class="card-heading">🧮 Interactive 25% Threshold Calculator</h3>
+          <p class="calc-intro">
+            Test how different farmer-provided travel times generate customized threshold gaps:
+          </p>
+
+          <div class="calc-layout-grid">
+            <div class="calc-inputs-col">
+              <div class="calc-field">
+                <label for="calc-travel-hours" class="form-label">Expected Travel Hours (1 to 10 Hours):</label>
+                <input type="number" id="calc-travel-hours" class="form-input" value="5" min="1" max="24" />
+                <input type="range" id="calc-travel-slider" class="range-slider" min="1" max="12" step="1" value="5" />
+              </div>
+
+              <div class="calc-field">
+                <label for="calc-travel-mins" class="form-label">Additional Minutes:</label>
+                <input type="number" id="calc-travel-mins" class="form-input" value="0" min="0" max="59" step="5" />
+              </div>
+
+              <div class="calc-presets-row">
+                <span class="preset-label">Quick Presets:</span>
+                <button type="button" class="btn btn-outline btn-xs" onclick="ReschedulingModule.setCalculatorPreset(1, 0)">1 Hour</button>
+                <button type="button" class="btn btn-outline btn-xs" onclick="ReschedulingModule.setCalculatorPreset(2, 0)">2 Hours</button>
+                <button type="button" class="btn btn-outline btn-xs" onclick="ReschedulingModule.setCalculatorPreset(5, 0)">5 Hours</button>
+                <button type="button" class="btn btn-outline btn-xs" onclick="ReschedulingModule.setCalculatorPreset(6, 0)">6 Hours</button>
+              </div>
+            </div>
+
+            <div class="calc-results-col">
+              <div class="calc-result-box">
+                <div class="cr-item">
+                  <span class="cr-label">FARMER INPUT:</span>
+                  <span class="cr-val" id="calc-out-travel">5 Hours</span>
+                </div>
+                <div class="cr-item">
+                  <span class="cr-label">BUFFER FACTOR:</span>
+                  <span class="cr-val text-primary" id="calc-out-buffer">25% (Locked)</span>
+                </div>
+                <div class="cr-item">
+                  <span class="cr-label">CALCULATED THRESHOLD GAP:</span>
+                  <span class="cr-val text-amber font-bold" id="calc-out-threshold">1 Hour 15 Minutes</span>
+                </div>
+                <div class="cr-formula-display">
+                  <strong>Formula:</strong> <span id="calc-out-math">5 Hours × 25% = 1 Hour 15 Minutes (1.25 Hours)</span>
+                </div>
+              </div>
+
+              <div class="calc-examples-table">
+                <div class="ex-header">Verified Formula Benchmarks:</div>
+                <div class="ex-row"><span>1 Hour Travel</span> ➔ <span>Threshold Gap = <strong>15 Minutes</strong></span></div>
+                <div class="ex-row"><span>2 Hours Travel</span> ➔ <span>Threshold Gap = <strong>30 Minutes</strong></span></div>
+                <div class="ex-row"><span>5 Hours Travel</span> ➔ <span>Threshold Gap = <strong>1 Hour 15 Minutes</strong></span></div>
+                <div class="ex-row"><span>6 Hours Travel</span> ➔ <span>Threshold Gap = <strong>1 Hour 30 Minutes</strong></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW 8: NOTIFICATIONS                      -->
+    <!-- ========================================== -->
+    <section id="view-notifications" class="view-section">
+      <div class="container">
+        <div class="section-head">
+          <div class="head-flex">
+            <div>
+              <span class="section-tag">PAGE 8 • IN-APP NOTIFICATION CENTRE</span>
+              <h2 class="section-title">FARMER NOTIFICATIONS & ALERTS</h2>
+              <p class="section-sub">Simulated push-style notifications dispatched only when travel delay status changes.</p>
+            </div>
+            <div class="head-actions">
+              <button class="btn btn-outline btn-sm" onclick="NotificationModule.playChime()">
+                🔊 Test Audio Chime
+              </button>
+              <button class="btn btn-outline btn-sm" onclick="NotificationModule.clearAll()">
+                🗑️ Clear Notifications
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="notifications-feed-card card-shadow">
+          <div id="notifications-list-container">
+            <!-- Injected dynamically via NotificationModule -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW 9: JUDGE DEMO MODE                    -->
+    <!-- ========================================== -->
+    <section id="view-judge-demo" class="view-section">
+      <div class="container">
+        <div class="section-head text-center">
+          <span class="section-tag section-tag-gold">PAGE 9 • INTERACTIVE EVALUATION MODE</span>
+          <h2 class="section-title">JUDGE DEMO: COMPLETE 14-STEP GUIDED TOUR</h2>
+          <p class="section-sub">Experience the complete farmer journey and threshold-based rescheduling in under 2 minutes.</p>
+        </div>
+
+        <!-- Master Controller Card -->
+        <div class="judge-guide-hero card-shadow">
+          <div class="judge-header-row">
+            <div>
+              <span class="badge-step-count" id="judge-page-step-badge">STEP 1 OF 14</span>
+              <h3 class="judge-step-title" id="judge-page-step-title">STEP 1: Farmer Registration</h3>
+            </div>
+            <div class="judge-btn-group">
+              <button class="btn btn-outline btn-judge-prev">◀ Previous</button>
+              <button class="btn btn-primary btn-judge-play" id="demo-play-btn">▶ Auto Play</button>
+              <button class="btn btn-gold btn-judge-next">Next Step ▶</button>
+              <button class="btn btn-outline btn-judge-reset">🔄 Reset</button>
+            </div>
+          </div>
+
+          <div class="judge-progress-track">
+            <div class="judge-progress-fill" id="judge-page-progress-fill" style="width: 7.1%;"></div>
+          </div>
+
+          <!-- Step Content -->
+          <div class="judge-step-content-card">
+            <h4 id="judge-page-step-summary">Farmer Ramesh Kumar registers with 25 Quintals of Wheat from Village Rampur.</h4>
+            <p id="judge-page-step-detail">
+              Farmer enters personal and crop details, ready to choose an optimal procurement centre.
+            </p>
+          </div>
+
+          <!-- Prominent 25% Threshold Formula Showcase -->
+          <div class="threshold-formula-hero-box">
+            <div class="f-block">
+              <span class="f-lbl">EXPECTED TRAVEL TIME</span>
+              <span class="f-num">5 Hours</span>
+            </div>
+            <div class="f-op">×</div>
+            <div class="f-block">
+              <span class="f-lbl">BUFFER FACTOR</span>
+              <span class="f-num text-primary">25% (Locked)</span>
+            </div>
+            <div class="f-op">=</div>
+            <div class="f-block">
+              <span class="f-lbl">THRESHOLD GAP</span>
+              <span class="f-num text-amber">1.25 Hours</span>
+              <span class="f-sub">(1 Hour 15 Minutes)</span>
+            </div>
+          </div>
+
+          <div class="threshold-comparison-demo-strip">
+            <div class="demo-comp-box comp-minor">
+              <h5>🛡️ Minor Delay (45 Min Delay)</h5>
+              <p>45 Min ≤ 1 Hr 15 Min Threshold ➔ <strong>Minor Delay</strong> ➔ <strong>No Rescheduling</strong> (Slot 10:00 AM Maintained, 0 SMS Spam)</p>
+            </div>
+            <div class="demo-comp-box comp-crossed">
+              <h5>⚠️ Significant Delay (1 Hr 30 Min Delay)</h5>
+              <p>1 Hr 30 Min > 1 Hr 15 Min Threshold ➔ <strong>Threshold Crossed</strong> ➔ <strong>ETA Recalculated to 11:30 AM</strong> ➔ <strong>Slot Rescheduled to 12:00 PM</strong> ➔ <strong>Farmer Notified</strong></p>
+            </div>
+          </div>
+
+          <!-- 14 Step Navigation Pills Grid -->
+          <div class="judge-pills-grid">
+            <button type="button" class="judge-step-pill pill-active" onclick="JudgeDemoGuide.goToStep(1)">1. Reg</button>
+            <button type="button" class="judge-step-pill" onclick="JudgeDemoGuide.goToStep(2)">2. Rec</button>
+            <button type="button" class="judge-step-pill" onclick="JudgeDemoGuide.goToStep(3)">3. Capacity</button>
+            <button type="button" class="judge-step-pill" onclick="JudgeDemoGuide.goToStep(4)">4. Slot</button>
+            <button type="button" class="judge-step-pill" onclick="JudgeDemoGuide.goToStep(5)">5. Token</button>
+            <button type="button" class="judge-step-pill" onclick="JudgeDemoGuide.goToStep(6)">6. Travel Input</button>
+            <button type="button" class="judge-step-pill highlight-pill" onclick="JudgeDemoGuide.goToStep(7)">7. 25% Calc</button>
+            <button type="button" class="judge-step-pill" onclick="JudgeDemoGuide.goToStep(8)">8. Journey</button>
+            <button type="button" class="judge-step-pill highlight-pill" onclick="JudgeDemoGuide.goToStep(9)">9. Minor Delay</button>
+            <button type="button" class="judge-step-pill highlight-pill" onclick="JudgeDemoGuide.goToStep(10)">10. Threshold</button>
+            <button type="button" class="judge-step-pill highlight-pill" onclick="JudgeDemoGuide.goToStep(11)">11. New ETA</button>
+            <button type="button" class="judge-step-pill highlight-pill" onclick="JudgeDemoGuide.goToStep(12)">12. Reschedule</button>
+            <button type="button" class="judge-step-pill" onclick="JudgeDemoGuide.goToStep(13)">13. Notification</button>
+            <button type="button" class="judge-step-pill" onclick="JudgeDemoGuide.goToStep(14)">14. Done</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================== -->
+  <!-- FLOATING JUDGE TOUR HELPER BAR (BOTTOM)    -->
+  <!-- ========================================== -->
+  <aside class="floating-judge-bar" id="floating-judge-bar">
+    <div class="container bar-inner">
+      <div class="bar-info">
+        <span class="bar-step-tag" id="demo-bar-step-count">Step 1 of 14</span>
+        <span class="bar-title" id="demo-bar-title">STEP 1: Farmer Registration</span>
+        <span class="bar-summary" id="demo-bar-summary">Ramesh Kumar registers with 25 Quintals of Wheat.</span>
+      </div>
+      <div class="bar-controls">
+        <button class="btn btn-outline btn-sm btn-judge-prev">◀ Prev</button>
+        <button class="btn btn-primary btn-sm btn-judge-play">▶ Auto</button>
+        <button class="btn btn-gold btn-sm btn-judge-next">Next ▶</button>
+        <button class="btn btn-outline btn-sm btn-judge-reset">🔄</button>
+        <button class="btn btn-outline btn-sm" onclick="AppRouter.navigate('judge-demo')" title="Open Full Judge View">⛶</button>
+      </div>
+      <div class="bar-progress-line" id="demo-bar-progress" style="width: 7.1%;"></div>
+    </div>
+  </aside>
+
+  <!-- FOOTER -->
+  <footer class="app-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-brand">🌾 KrishiProcureR</span>
+        <span class="footer-copy">Smart Procurement Scheduling for Farmers • Team Code Cultivators • Problem Statement ID: SIH26032</span>
+      </div>
+      <div class="footer-right">
+        <span>Smart India Hackathon 2026 Prototype</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT APPLICATION MODULES -->
+  <script src="js/data.js"></script>
+  <script src="js/threshold.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/registration.js"></script>
+  <script src="js/recommendation.js"></script>
+  <script src="js/scheduling.js"></script>
+  <script src="js/tracking.js"></script>
+  <script src="js/rescheduling.js"></script>
+  <script src="js/queue.js"></script>
+  <script src="js/judge-demo.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
